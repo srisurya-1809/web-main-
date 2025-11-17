@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart - THE BOOKSHELF</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="responsive-global.css">
+  <link rel="stylesheet" href="cart.css">
+</head>
+
+<body>
+  <div class="bgc">
+    <!-- NAV -->
+    <div id="header">
+      <div class="containernav">
+        <div class="titleimage">
+          <img class="titleimg" src="images/title image.png" alt="THE BOOKSHELF">
+        </div>
+        <div class="navbar">
+          <nav>
+            <ul>
+              <li><a href="home.html">HOME</a></li>
+              <li><a href="explore.html">EXPLORE</a></li>
+              <li><a href="caterogies.html">CATEGORIES</a></li>
+              <li><a href="cart.html" class="active">CART</a></li>
+              <li><a href="#">HELP</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <hr>
+
+    <header class="cart-heading">
+      <h1 class="cart-title">SHOPPING CART</h1>
+      <p class="cart-subtitle">Hello Bookworm!! Ready to fill up your bookshelf?</p>
+    </header>
+
+    <main class="cart-wrapper" id="cart-container">
+      <!-- Dynamic cart content will appear here -->
+    </main>
+
+    <div class="footer">
+      <div class="button-above-footer">
+        <button class="footer-button" id="scrollToTopButton">Back To The Top</button>
+      </div>
+      <div class="Fcontainer">
+        <div class="Fcont1">
+          <h3>Get To Know Us</h3>
+          <p>About us</p>
+          <p>Careers</p>
+          <p>Our Story</p>
+          <p>FAQ's</p>
+        </div>
+        <div class="Fcont1">
+          <h3>Connect With Us</h3>
+          <p>Facebook</p>
+          <p>Instagram</p>
+          <p>Twitter</p>
+          <p>Blog</p>
+        </div>
+        <div class="Fcont1">
+          <h3>Contact Us</h3>
+          <p>Mail: help@bookshelf.com</p>
+          <p>Toll Free: 1800-23569875</p>
+        </div>
+        <div class="Fcont1">
+          <h3>Policies</h3>
+          <p>Terms Of Services</p>
+          <p>Privacy Policy</p>
+          <p>Shipping & Return</p>
+          <p>Customer Service</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cartContainer = document.getElementById("cart-container");
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // If empty cart
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `
+          <h2 style="text-align:center; padding: 40px;">Your cart is empty 😔</h2>
+          <div style="text-align:center;">
+            <a href="caterogies.html"><button class="continue-btn">← Continue Shopping</button></a>
+          </div>`;
+        return;
+      }
+
+      // Merge duplicates
+      const mergedCart = {};
+      cart.forEach(item => {
+        if (mergedCart[item.name]) mergedCart[item.name].quantity += 1;
+        else mergedCart[item.name] = { ...item, quantity: 1 };
+      });
+      cart = Object.values(mergedCart);
+
+      // Render cart
+      const renderCart = () => {
+        let total = 0;
+        let html = "";
+
+        cart.forEach((item, index) => {
+          total += item.price * item.quantity;
+
+          html += `
+            <section class="cart-item" data-index="${index}">
+              <div class="ci-image">
+                <img class="book-img" src="${item.img}" alt="${item.name}">
+              </div>
+              <div class="ci-details">
+                <h2 class="book-title">${item.name}</h2>
+                <p class="book-format">Paperback</p>
+                <p class="in-stock">In stock</p>
+              </div>
+
+              <div class="ci-actions">
+                <div class="qty-wrap">
+                  <button class="qty-btn minus">−</button>
+                  <span class="qty-count">${item.quantity}</span>
+                  <button class="qty-btn plus">+</button>
+                </div>
+
+                <div class="price-wrap">
+                  <span class="price">₹${item.price}</span>
+                </div>
+
+                <div class="action-icons">
+                  <button class="icon-remove">✕</button>
+                </div>
+              </div>
+            </section>`;
+        });
+
+        // Bottom section (Added "Continue Shopping" button here)
+        html += `
+          <section class="bottom-section">
+            <aside class="summary-box">
+              <div class="summary-row">
+                <span class="summary-label">Subtotal (${cart.length} ITEM${cart.length > 1 ? "S" : ""})</span>
+                <span class="summary-amount">₹${total}.00</span>
+              </div>
+              <button class="checkout-btn">Proceed to checkout</button>
+              <button class="continue-btn" id="continue-btn">← Continue Shopping</button>
+            </aside>
+          </section>
+
+          <div class="clear-cart">
+            <button class="clear-btn"><span class="clear-icon">✕</span> Clear Shopping Cart</button>
+          </div>`;
+
+        cartContainer.innerHTML = html;
+        setupListeners();
+      };
+
+      const setupListeners = () => {
+        document.querySelectorAll(".qty-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            const index = e.target.closest(".cart-item").dataset.index;
+            if (btn.classList.contains("plus")) cart[index].quantity++;
+            else if (cart[index].quantity > 1) cart[index].quantity--;
+            renderCart();
+          });
+        });
+
+        document.querySelectorAll(".icon-remove").forEach(btn => {
+          btn.addEventListener("click", e => {
+            const index = e.target.closest(".cart-item").dataset.index;
+            cart.splice(index, 1);
+            renderCart();
+          });
+        });
+
+        document.querySelector(".clear-btn").addEventListener("click", () => {
+          localStorage.removeItem("cart");
+          location.reload();
+        });
+
+        // ✅ Continue Shopping button
+        const continueBtn = document.getElementById("continue-btn");
+        if (continueBtn) {
+          continueBtn.addEventListener("click", () => {
+            window.location.href = "caterogies.html";
+          });
+        }
+      };
+
+      renderCart();
+    });
+  </script>
+</body>
+</html>

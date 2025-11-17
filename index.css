@@ -1,0 +1,103 @@
+body {
+  background-color: #0B3134;
+  font-family: 'Playfair Display', serif;
+  margin: 0;
+  padding: 0;
+  color: white;
+}
+
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+
+.login-box {
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 40px 50px;
+  border-radius: 20px;
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+  width: 350px;
+}
+
+h1 {
+  font-size: 2em;
+  letter-spacing: 1px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.switch {
+  font-size: 0.9em;
+  margin-top: 10px;
+  color: #ccc;
+}
+
+.switch a {
+  color: #C19162;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.switch a:hover {
+  text-decoration: underline;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px 0;
+  border: none;
+  border-radius: 10px;
+  font-size: 1em;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-family: 'Playfair Display', serif;
+}
+
+input::placeholder {
+  color: #d0c4b8;
+}
+
+button {
+  background-color: #C19162;
+  color: #0B3134;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+  font-family: 'Playfair Display', serif;
+}
+
+button:hover {
+  background-color: #a6784d;
+}
+
+/* --- THE BOOKSHELF title --- */
+.logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8em;
+  font-weight: 700;
+  color: #C19162;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.hidden {
+  display: none;
+}
+
+.footer-note {
+  margin-top: 40px;
+  font-size: 0.8em;
+  color: #a8a5a2;
+  font-family: 'Playfair Display', serif;
+}

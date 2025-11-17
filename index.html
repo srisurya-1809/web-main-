@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | THE BOOKSHELF</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="responsive-global.css">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        body {
+            background-color: #0B3134;
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        .login-box {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+            width: 350px;
+        }
+
+        h1 {
+            font-size: 2em;
+            letter-spacing: 1px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .switch {
+            font-size: 0.9em;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        .switch a {
+            color: #C19162;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .switch a:hover {
+            text-decoration: underline;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 16px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-family: 'Playfair Display', serif;
+        }
+
+        input::placeholder {
+            color: #d0c4b8;
+        }
+
+        button {
+            background-color: #C19162;
+            color: #0B3134;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+        }
+
+        button:hover {
+            background-color: #a6784d;
+        }
+
+        /* --- THE BOOKSHELF title --- */
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #C19162;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer-note {
+            margin-top: 40px;
+            font-size: 0.8em;
+            color: #a8a5a2;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="logo-text">THE BOOKSHELF</div>
+
+        <!-- LOGIN BOX -->
+        <div class="login-box" id="loginBox">
+            <h1>Welcome Back</h1>
+            <form id="loginForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+</form>
+
+            <p class="switch">Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+        </div>
+
+        <!-- SIGNUP BOX -->
+        <div class="login-box hidden" id="signupBox">
+            <h1>Create Account</h1>
+            <form id="signupForm">
+    <input type="text" id="newUsername" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="newPassword" placeholder="Password" required>
+    <button type="submit">Sign Up</button>
+</form>
+
+            <p class="switch">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        </div>
+
+        <p class="footer-note">© 2025 THE BOOKSHELF. All Rights Reserved.</p>
+    </div>
+
+   <script>
+
+  // SHA-256 hashing (built-in browser API)
+  async function hashPassword(password) {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  // Password strength checker
+  function checkStrength(pass) {
+    let strength = 0;
+    if (pass.length >= 8) strength++;
+    if (/[A-Z]/.test(pass)) strength++;
+    if (/[a-z]/.test(pass)) strength++;
+    if (/[0-9]/.test(pass)) strength++;
+    if (/[^A-Za-z0-9]/.test(pass)) strength++;
+
+    if (strength <= 2) return "weak";
+    if (strength === 3 || strength === 4) return "medium";
+    return "strong";
+  }
+
+  document.getElementById("newPassword").addEventListener("input", function () {
+    let strength = checkStrength(this.value);
+    this.style.borderColor = strength === "weak" ? "red" :
+                             strength === "medium" ? "orange" : "lightgreen";
+  });
+
+  function showSignup() {
+    loginBox.classList.add("hidden");
+    signupBox.classList.remove("hidden");
+  }
+
+  function showLogin() {
+    signupBox.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+  }
+
+  // SIGNUP
+  async function signupUser() {
+    const username = document.getElementById("newUsername").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("newPassword").value.trim();
+
+    if (!username || !email || !password) {
+      alert("Please fill all fields!");
+      return false;
+    }
+
+    const strength = checkStrength(password);
+    if (strength === "weak") {
+      alert("Password too weak! Must include uppercase, lowercase, number & symbol.");
+      return false;
+    }
+
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Check duplicate username
+    if (users.some(u => u.username === username)) {
+      alert("Username already exists! Try another.");
+      return false;
+    }
+
+    const hashedPass = await hashPassword(password);
+
+    users.push({ username, email, password: hashedPass });
+    localStorage.setItem("users", JSON.stringify(users));
+
+    alert("Account created successfully! Please login.");
+    showLogin();
+    return false;
+  }
+
+  // LOGIN
+  async function loginUser() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!username || !password) {
+      alert("Please enter both username and password!");
+      return false;
+    }
+
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const hashedPass = await hashPassword(password);
+
+    const userFound = users.find(
+      u => u.username === username && u.password === hashedPass
+    );
+
+    if (!userFound) {
+      alert("Invalid username or password!");
+      return false;
+    }
+    window.location.href = "home.html";
+    return false;
+  }
+  document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  loginUser();
+});
+
+document.getElementById("signupForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  signupUser();
+});
+
+
+</script>
+
+</body>
+
+</html>

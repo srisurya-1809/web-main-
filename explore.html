@@ -1,0 +1,265 @@
+<!-- explore.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BOOKSHELF</title>
+    <link rel="stylesheet" href="responsive-global.css">
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css">
+</head>
+
+<body>
+    <div class="bgc">
+        <div id="header">
+            <div class="containernav">
+                <div class="titleimage">
+                    <img class="titleimg" src="images\title image.png" alt="title image">
+                </div>
+                <div class="navbar">
+                    <nav>
+                        <ul>
+                            <li><a href="home.html">HOME</a></li>
+                            <li><a href="explore.html">EXPLORE</a></li>
+                            <li><a href="caterogies.html">CATEGORIES</a></li>
+                            <li><a href="cart.html">CART</a></li>
+                            <li><a href="#">HELP</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="rectangle">
+    <div>
+        <img class="bk3" src="images\img3.png">
+    </div>
+    <div>
+        <img class="bk4" src="images\img4.png">
+    </div>
+</div>
+
+
+        <div class="shpc" id="shopByCategories">
+
+            <div>
+                <h1 class="genr">Shop By Categories</h1>
+            </div>
+            <!-- ---------------- SHOP BY CATEGORIES ---------------- -->
+            <div class="container" id="categoryContainer">
+                <div class="item" data-genre="Romance">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">ROMANCE</h1>
+                    </div>
+                    <img class="bookimg" src="images/book1.png" alt="Romance">
+                </div>
+
+                <div class="item" data-genre="Fantasy">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">FANTASY</h1>
+                    </div>
+                    <img class="bookimg" src="images/book2.jpg" alt="Fantasy">
+                </div>
+                
+
+                <div class="item" data-genre="Mystery">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">MYSTERY</h1>
+                    </div>
+                    <img class="bookimg" src="images/book3.jpg" alt="Mystery">
+                </div>
+
+                <div class="item" data-genre="Chronical">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">CHRONICAL</h1>
+                    </div>
+                    <img class="bookimg1" src="images/book4.jpg" alt="Chronical">
+                </div>
+
+                <div class="item" data-genre="Horror">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">HORROR</h1>
+                    </div>
+                    <img class="bookimg1" src="images/book5.jpg" alt="Horror">
+                </div>
+
+                <div class="item" data-genre="Thriller">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">THRILLER</h1>
+                    </div>
+                    <img class="bookimg1" src="images/book6.jpg" alt="Thriller">
+                </div>
+
+                <div class="item" data-genre="Science">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">SCIENCE</h1>
+                    </div>
+                    <img class="bookimg" src="all-images/Explore/Cosmos.jpg" alt="Science">
+                </div>
+
+                <div class="item" data-genre="Biography">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">BIOGRAPHY</h1>
+                    </div>
+                    <img class="bookimg" src="all-images/Explore/Napolean-A Life in 30 Events.jpg" alt="Biography">
+                </div>
+
+                <div class="item" data-genre="Motivational">
+                    <div class="rectangle1">
+                        <h1 class="booktype1">MOTIVATIONAL</h1>
+                    </div>
+                    <img class="bookimg" src="all-images/Explore/Man's Search For Meaning.jpg" alt="Motivational">
+                </div>
+
+                <div class="item" data-genre="Spiritual">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">SPIRITUAL</h1>
+                    </div>
+                    <img class="bookimg1" src="all-images/Explore/Bhagvad Gita.jpeg" alt="Spiritual">
+                </div>
+
+                <div class="item" data-genre="Children">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">CHILDREN</h1>
+                    </div>
+                    <img class="bookimg1" src="all-images/Explore/The Little Mermaid.jpg" alt="Children">
+                </div>
+
+                <div class="item" data-genre="Series">
+                    <div class="rectangle1">
+                        <h1 class="booktype2">SERIES</h1>
+                    </div>
+                    <img class="bookimg1" src="all-images/Explore/Series.jpeg" alt="Series">
+                </div>
+            </div>
+
+            <!-- JS to make category boxes clickable -->
+            <script>
+                document.addEventListener("DOMContentLoaded", () => {
+                    const categoryItems = document.querySelectorAll("#categoryContainer .item");
+
+                    categoryItems.forEach(item => {
+                        item.addEventListener("click", () => {
+                            const genre = item.dataset.genre;
+                            // Redirect to caterogies.html with query parameter
+                            window.location.href = `t.html?genre=${encodeURIComponent(genre)}`;
+                        });
+                    });
+                });
+            </script>
+
+            <div class="shpc1">
+                <div class="genr1">LITTLE EXPLORER'S</div>
+                <div class="genr2">
+                    <div class="title1">Discover the Joy of Children's Books</div>
+                    <button class="age1">0 - 2 years</button>
+                    <button class="age2">2 - 4 years</button>
+                    <button class="age3">4 - 7 years</button>
+                    <button class="age4">7 - 10 years</button>
+                    <button class="age5">10 - 12 years</button>
+                    <button class="age6">12+ </button>
+                </div>
+                <div class="genr3">
+                    <img class="pic1" src="all-images\Explore\explore-children.png" alt="">
+                </div>
+            </div>
+            <div class="container1">
+
+                <img class="author1" src="all-images\Explore\JKRowling.png" alt="">
+                <img class="author1" src="all-images\Explore\Stephen King.png" alt="">
+                <img class="author1" src="all-images\Explore\Colleen Hoover.png" alt="">
+                <img class="author1" src="all-images\Explore\George Orwell.png" alt="">
+                <img class="author1" src="all-images\Explore\Sudha Murthy.png" alt="">
+                <img class="author1" src="all-images\Explore\Ana Huang.png" alt="">
+                <img class="author1" src="all-images\Explore\Ali Hazelwood.png" alt="">
+                <img class="author1" src="all-images\Explore\Emily Henry.png" alt="">
+
+                <div class="author">
+                    <p class="showcase">Author's Showcase</p>
+                    <p class="showcase2">- Dive into the world of your favorite authors -</p>
+                </div>
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+        <!-- ----------------------------         footer   ------------------------------------ -->
+        <div class="footer"> <!--footer -->
+            <div class="button-above-footer">
+                <button class="footer-button" id="scrollToTopButton">Back To The Top</button>
+            </div>
+            <div class="Fcontainer">
+                <div class="Fcont1">
+                    <h3>Get To Know Us</h3>
+                    <p>About Us</p>
+                    <p>Careers</p>
+                    <p>Our Story</p>
+                    <p>FAQ's</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Connect With Us</h3>
+                    <p>Facebook</p>
+                    <p>Instagram</p>
+                    <p>Twitter</p>
+                    <p>Blog</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Contact Us</h3>
+                    <p>Mail: help@bookshelf.com</p>
+                    <p>Toll Free: 1800-23569875</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Policies</h3>
+                    <p>Terms Of Services</p>
+                    <p>Privacy Policy</p>
+                    <p>Shipping & Return</p>
+                    <p>Customer Service</p>
+                </div>
+            </div>
+            <div class="Fcontainer1">
+                <div class="Fcont1">
+                    <h3>Quick Links</h3>
+                    <p>Fiction</p>
+                    <p>Non-Fiction</p>
+                    <p>Combos</p>
+                    <p>Series</p>
+                    <p>Bestsellers</p>
+                </div>
+                <div class="Fcont2">
+                    <h2>Give Feedback?</h2>
+                    <a href="#" class="click-link">Click Here</a>
+                </div>
+                <div class="Fcont3">
+                    <h1>THE BOOKSHELF</h2>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const scrollButton = document.getElementById("scrollToTopButton");
+
+  if (scrollButton) {
+    scrollButton.addEventListener("click", () => {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  }
+});
+</script>
+
+</body>
+
+</html>

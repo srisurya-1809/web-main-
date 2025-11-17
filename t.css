@@ -1,0 +1,194 @@
+
+/* home.css */
+
+body {
+    margin: 0px;
+}
+
+.bgc {
+    background-color: #0B3341;
+}
+
+body::-webkit-scrollbar {
+    width: 0px;
+    /* Adjust the width as needed */
+}
+
+body::-webkit-scrollbar-thumb {
+    background: transparent;
+    /* Make the thumb (draggable part) transparent */
+}
+
+body::-webkit-scrollbar-track {
+    background: transparent;
+    /* Make the track (the scrollbar's background) transparent */
+}
+
+.containernav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* Adjust the number of columns as needed */
+    gap: 20px;
+    /* Adjust the gap between items */
+    margin-left: 25px;
+}
+
+/* this is the css for bookshemlimage */
+.titleimg {
+    width: 350px;
+    padding-top: 20px;
+    flex-direction: column;
+}
+
+/* css for navbar  */
+.navbar {
+    padding-top: 20px;
+    padding-left: 90px;
+}
+
+.titleimg {
+    width: 350px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    display: inline-block;
+    list-style: none;
+    margin: 10px 20px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    position: relative;
+    font-family: 'Open Sans';
+}
+
+nav ul li a::after {
+    content: '';
+    width: 0;
+    height: 3px;
+    background: #C19162;
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    transition: 0.5s;
+    font-family: 'Open Sans';
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* colour of the breakline */
+
+hr {
+    height: 1px;
+    background-color: #C19162;
+    border: none;
+    margin: 0px;
+}
+
+.bgc {
+    background-color: #0B3341;
+}
+/* =========================================================================================================== */
+
+body{
+    padding: 0;
+    
+    background-color: #0B3341;
+}
+
+#container{
+    /* width: 100%; */
+    min-height: 100vh;
+    position: relative;
+    margin: 20px 48px;
+    box-sizing: border-box;
+}
+
+#container .bg{
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+
+.mainRow{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    height: 450px;
+    position: relative;
+    z-index: 1000;
+    margin-top: 50px;
+}
+
+.mainRow .slb{
+    bottom: -50px ;
+}
+
+.mainRow .mImg{
+    height: 80%;
+}
+
+.mainRow .cardContainer{
+    position: relative;
+    width: 300px;
+    overflow: hidden;
+}
+
+.mainRow .intro{
+    display: flex;
+    flex-direction: column;
+}
+
+.row{
+    padding: 36px;
+    grid-template-columns: 1fr 1fr 1fr;
+    display: grid;
+    gap: 20px;
+    place-items: center;
+    height: 415px;
+    position: relative;
+    z-index: 1000;
+}
+
+.slb{
+    position: absolute;
+    width: 100%;
+    bottom: 20px;
+    left: 0px;
+    z-index: 0;
+}
+
+.card{
+    position: relative;
+    display: flex;
+    gap: 20px;
+    height: 350px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.card img{
+    height: 100%;
+    z-index: 1;
+}
+

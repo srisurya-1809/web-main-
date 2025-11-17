@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BOOKSHELF</title>
+    <link rel="stylesheet" href="caterogies.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css">
+</head>
+<body>
+    <div class="bgc">
+        <div id="header">
+            <div class="containernav">
+                <div class="titleimage">
+                    <img class="titleimg" src="images\title image.png" alt="title image">
+                </div>
+                <div class="navbar">
+                    <nav>
+                    <ul>
+                        <li><a href="home.html">HOME</a></li>   
+                        <li><a href="explore.html">EXPLORE</a></li>
+                        <li><a href="caterogies.html">CATEGORIES</a></li>
+                        <li><a href="cart.html">CART</a></li>
+                        <li><a href="#">HELP</a></li>
+                    </ul>
+                </nav>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div>
+            <div class="container">
+                <img class="woodbgc" src="images\woodbgc.png">
+                <img class="path" src="all-images\Catalog\path-catalog-romance.png">
+                <text class="numofbooks">587 Books</text>
+                <img class="img0" src="images\exp1.png">
+                <img class="book0" src="all-images\Catalog\book0.png">
+                <img class="heart0" src="all-images\Catalog\heart.png">
+                <button class="buy-button buy-button0" data-book="Bestseller In Romance">Buy now</button>
+                <div class="text">Bestseller In Romance</div>
+                <img class="img1" src="all-images\Catalog\The Spanish Love Deception.jpg">
+                <img class="book1" src="all-images\Catalog\book1.png">
+                <div class="buy-now1">
+                    <img class="heart1" src="all-images\Catalog\heart.png">
+                    <button class="buy-button buy-button1" data-book="The Spanish Love Deception">Buy now</button>
+                </div>
+                <img class="img2" src="all-images\Catalog\The Love Hypothesis.jpg">
+                <img class="book2" src="all-images\Catalog\book2.png">
+                <div class="buy-now2">
+                    <img class="heart2" src="all-images\Catalog\heart.png">
+                    <button class="buy-button buy-button2" data-book="The Love Hypothesis">Buy now</button>
+                </div>
+                <img class="img3" src="all-images\Catalog\Love On The Brain.jpg">
+                <img class="book3" src="all-images\Catalog\book3.png">
+                <img class="heart3" src="all-images\Catalog\heart.png"><!-- heart for the 3rd column */ -->
+                <button class="buy-button buy-button3" data-book="Love On The Brain">Buy now</button>           <!--button for the 3rd column */ -->
+                <img class="img4" src="all-images\Catalog\November 9.jpg">
+                <img class="book4" src="all-images\Catalog\book4.png"> 
+                <img class="heart4" src="all-images\Catalog\heart.png"><!--heart for 2nd row 1st column */-->
+                <button class="buy-button buy-button4" data-book="November 9">Buy now</button>           <!-- button for 2nd row 1st column */-->
+                <img class="img5" src="all-images\Catalog\Meant To Be.jpg">
+                <img class="book5" src="all-images\Catalog\book5.png">
+                <img class="heart5" src="all-images\Catalog\heart.png"><!--heart for 2nd row 2nd column-->
+                <button class="buy-button buy-button5" data-book="Meant To Be">Buy now</button>           <!--button for 2nd row 2nd column-->
+                <img class="img6" src="all-images\Catalog\The Seeven Husbands of Evelyn Hugo.jpg">
+                <img class="book6" src="all-images\Catalog\book6.png">
+                <img class="heart6" src="all-images\Catalog\heart.png"><!--heart for 2nd row 3rd column-->
+                <button class="buy-button buy-button6" data-book="The Seven Husbands of Evelyn Hugo">Buy now</button>           <!--button for 2nd row 3rd column-->
+                <img class="img7" src="all-images\Catalog\My Fault.jpg">
+                <img class="book7" src="all-images\Catalog\book7.png">
+                <img class="heart7" src="all-images\Catalog\heart.png"><!--heart for 3rd row 1rd column-->
+                <button class="buy-button buy-button7" data-book="My Fault">Buy now</button>           <!--button for 3rd row 1st column-->
+                <img class="img8" src="all-images\Catalog\The Summer I Turned Pretty.jpg">
+                <img class="book8" src="all-images\Catalog\book8.png">
+                <img class="heart8" src="all-images\Catalog\heart.png"><!--heart for 3rd row 2nd column-->
+                <button class="buy-button buy-button8" data-book="The Summer I Turned Pretty">Buy now</button>           <!--button for 3rd row 2nd column-->
+                <img class="img9" src="all-images\Catalog\Book Lovers.jpg">
+                <img class="book9" src="all-images\Catalog\book9.png">
+                <img class="heart9" src="all-images\Catalog\heart.png"><!--heart for 3rd row 3rd column-->
+                <button class="buy-button buy-button9" data-book="Book Lovers">Buy now</button>           <!--button for 3rd row 3rd column-->
+                <img class="slb" src="images\slab.png">
+                <img class="slb2" src="images\slab.png">
+                <img class="slb3" src="images\slab.png">
+            </div>
+            <script>
+                document.addEventListener("DOMContentLoaded", function() {
+                    const buyButtons = document.querySelectorAll(".buy-button");
+                    const buyButton = Array.from(buyButtons);
+                    console.log(buyButton);
+                    function addToCart(bookTitle) {
+                        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+                        cartItems.push(bookTitle);
+                        localStorage.setItem("cartItems", JSON.stringify(cartItems));
+                        console.log(`Added to cart: ${bookTitle}`);
+                    }
+            
+                    buyButton.forEach((button, index) => {
+                        button.addEventListener("click", function() {
+                            console.log("hi");
+                            const bookTitle = document.querySelector(`.img${index+1}`).src.split("/");
+                            console.log(bookTitle);
+                            addToCart(window.decodeURIComponent([bookTitle.length-1].split(".")[0]));
+                            updateCartDisplay();  // Optional: If you want to update the display immediately
+                        });
+                    });
+            
+                    function updateCartDisplay() {
+                        // Optional: If you want to update the display immediately
+                        const cartItemsContainer = document.getElementById("cart-items");
+                        cartItemsContainer.innerHTML = "";
+                        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+                        if (cartItems.length === 0) {
+                            cartItemsContainer.innerHTML += "<p>Your cart is empty.</p>";
+                        } else {
+                            cartItems.forEach(item => {
+                                cartItemsContainer.innerHTML += `<p>${item}</p>`;
+                            });
+                        }
+                    }
+                });
+            </script>
+            
+        </div>
+        <div class="footer">  <!--footer -->
+            <div class="button-above-footer">
+                <button class="footer-button"  herf="#" id="scrollToTopButton">Back To The Top</button>
+            </div>
+            <div class="Fcontainer">
+                <div class="Fcont1">
+                    <h3>Get To Know Us</h3>
+                    <p>about us</p>
+                    <p>carrers</p>
+                    <p>Our Story</p>
+                    <p>FAQ's</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Connect With Us</h3>
+                    <p>Facebook</p>
+                    <p>Instagram</p>
+                    <p>Twitter</p>
+                    <p>Blog</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Contact Us</h3>
+                    <p>Mail: help@bookshelf.com</p>
+                    <p>Toll Free: 1800-23569875</p>
+                </div>
+                <div class="Fcont1">
+                    <h3>Policies</h3>
+                    <p>Terms Of Services</p>
+                    <p>Privacy Policy</p>
+                    <p>Shipping & Return</p>
+                    <p>Customer Service</p>
+                </div>
+            </div>
+            <div class="Fcontainer1">
+                <div class="Fcont1">
+                    <h3>Quick Links</h3>
+                    <p>Fiction</p>
+                    <p>Non-Fiction</p>
+                    <p>Combos</p>
+                    <p>Series</p>
+                    <p>Bestsellers</p>
+                </div>
+                <div class="Fcont2">
+                    <h2>Give Feedback?</h2>
+                    <a href="#" class="click-link">Click Here</a>
+                </div>
+                <div class="Fcont3">
+                    <h1>THE BOOKSHELF</h2>
+                </div>
+            </div>
+    
+        </div>
+        
+       </div>
+    </div>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BOOKSHELF</title>
+  <link rel="stylesheet" href="caterogies.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css">
+</head>
+<body>
+  <div class="bgc">
+    <div id="header">
+      <div class="containernav">
+        <div class="titleimage">
+          <img class="titleimg" src="images/title image.png" alt="title image">
+        </div>
+        <div class="navbar">
+          <nav>
+            <ul>
+              <li><a href="home.html">HOME</a></li>   
+              <li><a href="explore.html">EXPLORE</a></li>
+              <li><a href="caterogies.html" class="active">CATEGORIES</a></li>
+              <li><a href="cart.html">CART</a></li>
+              <li><a href="#">HELP</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <hr>
+
+    <!-- Example layout -->
+    <div class="container">
+      <div class="book-card">
+        <img src="all-images/Catalog/November 9.jpg" alt="November 9">
+        <button class="buy-button" data-book="November 9">Buy Now</button>
+      </div>
+
+      <div class="book-card">
+        <img src="all-images/Catalog/The Love Hypothesis.jpg" alt="The Love Hypothesis">
+        <button class="buy-button" data-book="The Love Hypothesis">Buy Now</button>
+      </div>
+
+      <div class="book-card">
+        <img src="all-images/Catalog/Book Lovers.jpg" alt="Book Lovers">
+        <button class="buy-button" data-book="Book Lovers">Buy Now</button>
+      </div>
+    </div>
+
+   <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const buyButtons = document.querySelectorAll(".buy-button");
+
+  // Map of books with their image path and price
+  const bookData = {
+    "Bestseller In Romance": { img: "all-images/Catalog/book0.png", price: 299 },
+    "The Spanish Love Deception": { img: "all-images/Catalog/The Spanish Love Deception.jpg", price: 320 },
+    "The Love Hypothesis": { img: "all-images/Catalog/The Love Hypothesis.jpg", price: 280 },
+    "Love On The Brain": { img: "all-images/Catalog/Love On The Brain.jpg", price: 310 },
+    "November 9": { img: "all-images/Catalog/November 9.jpg", price: 220 },
+    "Meant To Be": { img: "all-images/Catalog/Meant To Be.jpg", price: 350 },
+    "The Seven Husbands of Evelyn Hugo": { img: "all-images/Catalog/The Seeven Husbands of Evelyn Hugo.jpg", price: 400 },
+    "My Fault": { img: "all-images/Catalog/My Fault.jpg", price: 270 },
+    "The Summer I Turned Pretty": { img: "all-images/Catalog/The Summer I Turned Pretty.jpg", price: 330 },
+    "Book Lovers": { img: "all-images/Catalog/Book Lovers.jpg", price: 299 }
+  };
+
+  // Add click events for Buy Now buttons
+  buyButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      const bookName = button.dataset.book;
+      const book = bookData[bookName];
+      if (!book) {
+        alert("Book details not found!");
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({
+        name: bookName,
+        img: book.img,
+        price: book.price
+      });
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // ✅ Redirect to the cart page
+      window.location.href = "cart.html";
+    });
+  });
+});
+
+</script>
+</body>
+</html>
